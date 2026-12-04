@@ -7,7 +7,7 @@ I build efficient, reliable machine learning methods, with a focus on energy and
 ## Featured project
 **ARCH**: Automated, rapid, and convergent hyperparameter optimizer for neural network classifiers.
 - Paper: Mashayekhi & Allen (2024), *Quality Engineering*
-- Install: `pip install <package-name>` (after you publish to PyPI)
+- Install:
 
 ## Links
 - [Google Scholar](https://scholar.google.com/citations?user=SyNtoiwAAAAJ&hl=en)
