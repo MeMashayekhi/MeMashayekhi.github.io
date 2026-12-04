@@ -1,2 +1,2 @@
 # MeMashayekhi.github.io
-Operations Research Scientist
+Personal website of Mehdi Mashayekhi: research, publications, and software.
