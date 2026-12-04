@@ -1,1 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehdi Mashayekhi, PhD | Operations Research and Machine Learning</title>
+<meta name="description" content="Mehdi Mashayekhi, PhD in Industrial Engineering (Operations Research), The Ohio State University. Efficient, reliable machine learning and optimization for energy and critical infrastructure.">
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy-2:#13294b;
+    --gold:#b08d57;
+    --ink:#1c2430;
+    --muted:#5b6675;
+    --line:#e3e7ee;
+    --bg:#f7f8fa;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--white);line-height:1.65;font-size:17px;
+  }
+  a{color:var(--navy-2);text-decoration:none}
+  a:hover{color:var(--gold)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 
+  header.nav{
+    position:sticky;top:0;z-index:10;background:rgba(11,31,58,.97);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{color:#fff;font-family:Georgia,serif;font-size:19px;letter-spacing:.3px}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav a{color:#d6dce6;font-size:14px;letter-spacing:.6px;text-transform:uppercase}
+  .nav a:hover{color:var(--gold)}
+
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:96px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 260px;gap:56px;align-items:center}
+  .eyebrow{color:var(--gold);font-size:13px;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-family:Georgia,serif;font-weight:400;font-size:52px;line-height:1.12;margin-bottom:10px}
+  .hero .title{font-size:20px;color:#c8d1df;margin-bottom:24px}
+  .hero p.lead{font-size:18px;color:#dde3ec;max-width:620px;margin-bottom:34px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 26px;border-radius:2px;font-size:14px;
+    letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--gold);
+  }
+  .btn.primary{background:var(--gold);color:#fff}
+  .btn.primary:hover{background:#9a7a48;color:#fff}
+  .btn.ghost{color:#fff}
+  .btn.ghost:hover{background:rgba(176,141,87,.15);color:#fff}
+  .monogram{
+    width:240px;height:240px;border-radius:50%;border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:84px;color:var(--gold);
+    background:rgba(255,255,255,.04);margin-left:auto;
+  }
+  .monogram img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+  .strip{background:var(--bg);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .fact{padding:30px 22px;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:none}
+  .fact .n{font-family:Georgia,serif;font-size:30px;color:var(--navy)}
+  .fact .l{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+  section{padding:84px 0}
+  section.alt{background:var(--bg)}
+  .sec-title{margin-bottom:40px}
+  .sec-title .k{color:var(--gold);font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase}
+  .sec-title h2{font-family:Georgia,serif;font-weight:400;font-size:36px;color:var(--navy);margin-top:6px}
+  .sec-title .bar{width:56px;height:2px;background:var(--gold);margin-top:16px}
+
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+  p+p{margin-top:16px}
+  .muted{color:var(--muted)}
+
+  .card{background:var(--white);border:1px solid var(--line);padding:30px;border-radius:2px}
+  .card h3{font-family:Georgia,serif;font-weight:400;font-size:22px;color:var(--navy);margin-bottom:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid3 .card{border-top:3px solid var(--gold)}
+  .grid3 .card p{font-size:15.5px;color:var(--muted)}
+
+  .item{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:26px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none;padding-top:0}
+  .when{color:var(--muted);font-size:14.5px;letter-spacing:.3px}
+  .item h3{font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--navy)}
+  .item .org{color:var(--gold);font-size:15px;margin-bottom:8px}
+  .item p{font-size:16px;color:var(--ink)}
+
+  .feature{background:var(--navy);color:#fff;padding:44px;border-radius:2px}
+  .feature .k{color:var(--gold);font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase}
+  .feature h3{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:10px 0 14px}
+  .feature p{color:#d5dce8;max-width:760px}
+  .feature .btns{margin-top:26px}
+
+  .pub{padding:20px 0;border-top:1px solid var(--line);font-size:16px}
+  .pub:first-of-type{border-top:none}
+  .pub .t{color:var(--navy);font-weight:600}
+  .pub .m{color:var(--muted);font-size:15px}
+  h4.sub{font-family:Georgia,serif;font-weight:400;font-size:22px;color:var(--navy);margin:38px 0 8px}
+  h4.sub:first-of-type{margin-top:0}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag{border:1px solid var(--line);background:var(--white);padding:7px 15px;font-size:14.5px;border-radius:2px;color:var(--navy-2)}
+
+  .contact{background:var(--navy);color:#fff}
+  .contact .sec-title h2{color:#fff}
+  .contact a{color:#e8d9bd}
+  .contact a:hover{color:#fff}
+  .clist{list-style:none;font-size:18px}
+  .clist li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .clist span{display:inline-block;width:120px;color:#a9b4c6;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+  footer{background:#08162b;color:#8f9bb0;padding:26px 0;font-size:13.5px;text-align:center}
+
+  @media (max-width:860px){
+    .hero .wrap,.two{grid-template-columns:1fr}
+    .monogram{margin:0;width:160px;height:160px;font-size:54px}
+    .hero h1{font-size:38px}
+    .grid3{grid-template-columns:1fr}
+    .strip .wrap{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(2){border-right:none}
+    .item{grid-template-columns:1fr;gap:6px}
+    .nav ul{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Mehdi Mashayekhi, PhD</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Operations Research &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Energy Systems</div>
+      <h1>Mehdi Mashayekhi</h1>
+      <div class="title">Data Scientist &nbsp;·&nbsp; PhD, Industrial Engineering (Operations Research)</div>
+      <p class="lead">I develop optimization and machine learning methods that make AI more efficient and more reliable, with applications in energy and critical infrastructure.</p>
+      <div class="btns">
+        <a class="btn primary" href="#research">View research</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <!-- To use a photo: replace MM below with <img src="photo.jpg" alt="Mehdi Mashayekhi"> -->
+    <div class="monogram">MM</div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="fact"><div class="n">PhD</div><div class="l">The Ohio State University</div></div>
+    <div class="fact"><div class="n">8</div><div class="l">Publications</div></div>
+    <div class="fact"><div class="n">18</div><div class="l">Journal manuscript reviews</div></div>
+    <div class="fact"><div class="n">2022</div><div class="l">Industry data science, to present</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">About</div>
+      <h2>Rigorous methods for real systems</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="two">
+      <div>
+        <p>I hold a PhD in Industrial Engineering with a major in Operations Research and minors in Mathematics and Economics from The Ohio State University. My work combines mathematical optimization, statistical experimental design, and machine learning.</p>
+        <p>My doctoral research addressed two practical problems: making deep learning training more efficient and repeatable, and detecting dangerous corrosion in pipelines. Earlier, I studied competition and welfare loss in electricity markets, which led to my first peer-reviewed publication in <em>Energy Economics</em>.</p>
+        <p>Today I work as a data scientist and back-end developer, building and deploying machine learning services for production use.</p>
+      </div>
+      <div class="card">
+        <h3>Focus areas</h3>
+        <p class="muted" style="margin-bottom:14px">Where my methods apply</p>
+        <div class="tags">
+          <span class="tag">Hyperparameter optimization</span>
+          <span class="tag">Simulation optimization</span>
+          <span class="tag">Design of experiments</span>
+          <span class="tag">Energy markets</span>
+          <span class="tag">Pipeline anomaly detection</span>
+          <span class="tag">Computer vision</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="research">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">Research</div>
+      <h2>Featured work</h2>
+      <div class="bar"></div>
+    </div>
+
+    <div class="feature">
+      <div class="k">Featured project &nbsp;|&nbsp; Quality Engineering, 2024</div>
+      <h3>ARCH: Automated, Rapid, and Convergent Hyperparameter Optimizer</h3>
+      <p>A method for tuning neural network classifiers that is designed to be fast, automated, and to converge reliably, so that results do not change from run to run. Developed with Professor Theodore T. Allen at The Ohio State University and supported by the National Science Foundation.</p>
+      <div class="btns">
+        <!-- Replace these links with your real ARCH repository and paper URLs -->
+        <a class="btn primary" href="https://github.com/MeMashayekhi" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn ghost" href="https://scholar.google.com/citations?user=SyNtoiwAAAAJ&hl=en" target="_blank" rel="noopener">Read the paper</a>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:28px">
+      <div class="card">
+        <h3>Deep learning optimization</h3>
+        <p>Simulation optimization and design of experiments applied to hyperparameter tuning, reducing both cost and variability in results.</p>
+      </div>
+      <div class="card">
+        <h3>Pipeline integrity</h3>
+        <p>Machine learning and image-based feature generation to detect dangerous corrosion in pipelines, supported by industry partner Rosen Group.</p>
+      </div>
+      <div class="card">
+        <h3>Electricity markets</h3>
+        <p>Estimating marginal costs and welfare loss to identify which power producers raised prices by producing below the efficient level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">Experience</div>
+      <h2>Professional and academic background</h2>
+      <div class="bar"></div>
+    </div>
+
+    <div class="item">
+      <div class="when">May 2022 – Present</div>
+      <div>
+        <h3>Data Scientist</h3>
+        <div class="org">Sorona Inc.</div>
+        <p>Data preprocessing, machine learning for classification and regression, semantic segmentation of images, video processing, database design, and building and deploying microservices.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Aug 2016 – May 2022</div>
+      <div>
+        <h3>Graduate Research and Teaching Associate</h3>
+        <div class="org">The Ohio State University, Columbus, OH</div>
+        <p>Research on hyperparameter optimization (NSF-supported) and pipeline anomaly detection (Rosen Group). Teaching assistant for Quality Engineering, Design of Experiments, and Engineering Economics. Also studied student financial literacy outcomes in Engineering Economy.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2012 – 2014</div>
+      <div>
+        <h3>M.Sc. Researcher, Electricity Market Competition</h3>
+        <div class="org">University of Economic Sciences, Tehran</div>
+        <p>Collected power plant heat rates, estimated marginal costs, and simulated efficient market production to measure welfare loss.</p>
+      </div>
+    </div>
+
+    <h4 class="sub" style="margin-top:44px">Education</h4>
+    <div class="item">
+      <div class="when">2016 – 2022</div>
+      <div><h3>Ph.D., Industrial Engineering</h3><div class="org">The Ohio State University</div><p>Major: Operations Research. Minors: Mathematics and Economics.</p></div>
+    </div>
+    <div class="item">
+      <div class="when">2014</div>
+      <div><h3>M.Sc., Systems Engineering</h3><div class="org">University of Economic Sciences, Tehran</div><p>Major: Power Systems Management.</p></div>
+    </div>
+    <div class="item">
+      <div class="when">2010</div>
+      <div><h3>B.Sc., Industrial Engineering</h3><div class="org">Azad University, Bonab</div><p>Major: Systems Analytics.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="publications">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">Publications</div>
+      <h2>Selected publications</h2>
+      <div class="bar"></div>
+    </div>
+
+    <h4 class="sub">Peer-reviewed journals</h4>
+    <div class="pub">
+      <div class="t">Automated, rapid, and convergent hyperparameter optimizer (ARCH) for neural network classifiers</div>
+      <div class="m">M. Mashayekhi and T. T. Allen. <em>Quality Engineering</em>, 2024.</div>
+    </div>
+    <div class="pub">
+      <div class="t">Competitiveness Assessment of Iran's Electricity Market</div>
+      <div class="m">A. Nazemi and M. Mashayekhi. <em>Energy Economics</em>, Vol. 49, May 2015, pp. 308–316.</div>
+    </div>
+
+    <h4 class="sub">Peer-reviewed conferences</h4>
+    <div class="pub">
+      <div class="t">Do Engineering Students Gain Financial Literacy Skills by Taking an Engineering Economy Course? (Work in Progress)</div>
+      <div class="m">A. Ulstad, M. Mashayekhi, H. Meckstroth. ASEE Annual Conference, June 2018.</div>
+    </div>
+    <div class="pub">
+      <div class="t">Modeling Welfare Loss in the Iranian Electricity Market</div>
+      <div class="m">A. Nazemi and M. Mashayekhi. 37th IAEE International Conference, New York, June 2014. Presenter.</div>
+    </div>
+
+    <h4 class="sub">Preprints and talks</h4>
+    <div class="pub">
+      <div class="t">Hyperparameter Optimization for Deep Learning Neural Networks Using Simulation Optimization</div>
+      <div class="m">M. Mashayekhi and T. T. Allen. SSRN preprint, 2022.</div>
+    </div>
+    <div class="pub">
+      <div class="t">Analysis of COVID-19 Misinformation in Social Media</div>
+      <div class="m">INFORMS Annual Conference, 2020.</div>
+    </div>
+    <div class="pub">
+      <div class="t">A Sentiment Analysis of COVID-19 Vaccines in Social Media</div>
+      <div class="m">INFORMS Annual Conference, 2021.</div>
+    </div>
+
+    <p style="margin-top:30px" class="muted">Full list and citations on
+      <a href="https://scholar.google.com/citations?user=SyNtoiwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      and <a href="https://orcid.org/0000-0002-0222-9605" target="_blank" rel="noopener">ORCID</a>.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">Skills</div>
+      <h2>Technical toolkit</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">GAMS</span><span class="tag">AMPL</span>
+      <span class="tag">CPLEX</span><span class="tag">Gurobi</span><span class="tag">JMP</span><span class="tag">Minitab</span>
+      <span class="tag">EViews</span><span class="tag">LaTeX</span><span class="tag">Microservices</span><span class="tag">Databases</span>
+      <span class="tag">Machine learning</span><span class="tag">Image segmentation</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">Contact</div>
+      <h2>Let's connect</h2>
+      <div class="bar"></div>
+    </div>
+    <ul class="clist">
+      <li><span>Email</span><a href="mailto:mashayekhi.mehdi2@gmail.com">mashayekhi.mehdi2@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mehdi-mashayekhi-2a464288" target="_blank" rel="noopener">linkedin.com/in/mehdi-mashayekhi-2a464288</a></li>
+      <li><span>Scholar</span><a href="https://scholar.google.com/citations?user=SyNtoiwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a></li>
+      <li><span>ORCID</span><a href="https://orcid.org/0000-0002-0222-9605" target="_blank" rel="noopener">0000-0002-0222-9605</a></li>
+      <li><span>GitHub</span><a href="https://github.com/MeMashayekhi" target="_blank" rel="noopener">github.com/MeMashayekhi</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">&copy; 2026 Mehdi Mashayekhi. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
