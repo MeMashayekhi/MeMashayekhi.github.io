@@ -115,7 +115,7 @@
     .strip .wrap{grid-template-columns:repeat(2,1fr)}
     .fact:nth-child(2){border-right:none}
     .item{grid-template-columns:1fr;gap:6px}
-    .nav ul{display:none}
+    .nav li:not(.tab){display:none}
   }
 </style>
 </head>
@@ -126,7 +126,7 @@
     <a class="brand" href="#top">Mehdi Mashayekhi, PhD</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
+      <li class="tab"><a href="research.html">Research</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -204,7 +204,7 @@
       <div class="btns">
         <!-- Replace these links with your real ARCH repository and paper URLs -->
         <a class="btn primary" href="https://github.com/MeMashayekhi" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn ghost" href="https://scholar.google.com/citations?user=SyNtoiwAAAAJ&hl=en" target="_blank" rel="noopener">Read the paper</a>
+        <a class="btn ghost" href="https://doi.org/10.1080/08982112.2024.2374888" target="_blank" rel="noopener">Read the paper</a>
       </div>
     </div>
 

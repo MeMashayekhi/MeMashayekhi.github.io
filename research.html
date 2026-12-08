@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Mehdi Mashayekhi, PhD</title>
+<meta name="description" content="Publications by Mehdi Mashayekhi, with abstracts and links to the publishers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Muli:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#2f3235;      /* dark charcoal (headings, dark blocks) */
+    --navy-2:#4c4f53;    /* body text */
+    --gold:#ef9d87;      /* coral accent */
+    --gold-d:#e5846b;
+    --ink:#4c4f53;
+    --muted:#989ea6;
+    --line:#eeefef;
+    --bg:#f7f8f8;
+    --white:#ffffff;
+    --head:'Josefin Sans','Muli',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Muli',-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.7;font-size:16px}
+  a{color:var(--navy);text-decoration:none;transition:color .2s}
+  a:hover{color:var(--gold)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  header.nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{color:var(--navy);font-family:var(--head);font-weight:700;font-size:22px}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav a{color:var(--navy-2);font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+  .nav a:hover{color:var(--gold)}
+
+  .hero{background:#fff;color:var(--ink);padding:88px 0 80px;border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:1fr 260px;gap:56px;align-items:center}
+  .eyebrow{color:var(--gold);font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-family:var(--head);font-weight:700;color:var(--navy);font-size:54px;line-height:1.1;margin-bottom:10px}
+  .hero .title{font-size:19px;color:var(--muted);margin-bottom:24px}
+  .hero p.lead{font-size:18px;color:var(--ink);max-width:620px;margin-bottom:34px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 28px;border-radius:3px;font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;border:2px solid var(--gold);transition:all .2s}
+  .btn.primary{background:var(--gold);color:#fff}
+  .btn.primary:hover{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
+  .btn.ghost{color:var(--navy);background:transparent}
+  .btn.ghost:hover{background:var(--gold);color:#fff}
+  .monogram{width:240px;height:240px;border-radius:50%;border:3px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:84px;color:var(--gold);background:var(--bg);margin-left:auto}
+  .monogram img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:50%}
+
+  .strip{background:var(--bg);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .fact{padding:30px 22px;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:none}
+  .fact .n{font-family:var(--head);font-weight:700;font-size:32px;color:var(--navy)}
+  .fact .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+  section{padding:84px 0}
+  section.alt{background:var(--bg)}
+  .sec-title{margin-bottom:40px}
+  .sec-title .k{color:var(--gold);font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .sec-title h2{font-family:var(--head);font-weight:700;font-size:36px;color:var(--navy);margin-top:6px;line-height:1.2}
+  .sec-title .bar{width:56px;height:3px;background:var(--gold);margin-top:16px}
+
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+  p+p{margin-top:16px}
+  .muted{color:var(--muted)}
+
+  .card{background:var(--white);border:1px solid var(--line);padding:30px;border-radius:3px}
+  .card h3{font-family:var(--head);font-weight:700;font-size:22px;color:var(--navy);margin-bottom:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid3 .card{border-top:3px solid var(--gold)}
+  .grid3 .card p{font-size:15.5px;color:var(--ink)}
+
+  .item{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:26px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none;padding-top:0}
+  .when{color:var(--muted);font-size:14.5px}
+  .item h3{font-family:var(--head);font-weight:700;font-size:21px;color:var(--navy)}
+  .item .org{color:var(--gold);font-weight:600;font-size:15px;margin-bottom:8px}
+  .item p{font-size:16px;color:var(--ink)}
+
+  .feature{background:var(--navy);color:#fff;padding:44px;border-radius:3px}
+  .feature .k{color:var(--gold);font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .feature h3{font-family:var(--head);font-weight:700;font-size:28px;margin:10px 0 14px;line-height:1.25}
+  .feature p{color:#e3e5e6;max-width:760px}
+  .feature .btns{margin-top:26px}
+  .feature .btn.ghost{color:#fff}
+
+  .pub{padding:20px 0;border-top:1px solid var(--line);font-size:16px}
+  .pub:first-of-type{border-top:none}
+  .pub .t{color:var(--navy);font-weight:700}
+  .pub .m{color:var(--muted);font-size:15px}
+  h4.sub{font-family:var(--head);font-weight:700;font-size:22px;color:var(--navy);margin:38px 0 8px}
+  h4.sub:first-of-type{margin-top:0}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag{border:1px solid var(--line);background:var(--bg);padding:7px 15px;font-size:14.5px;border-radius:3px;color:var(--navy-2)}
+
+  .contact{background:var(--navy);color:#fff}
+  .contact .sec-title h2{color:#fff}
+  .contact a{color:var(--gold)}
+  .contact a:hover{color:#fff}
+  .clist{list-style:none;font-size:18px}
+  .clist li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .clist span{display:inline-block;width:120px;color:var(--muted);font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+  footer{background:#fff;border-top:1px solid var(--line);color:var(--muted);padding:26px 0;font-size:13.5px;text-align:center}
+
+  @media (max-width:860px){
+    .hero .wrap,.two{grid-template-columns:1fr}
+    .monogram{margin:0;width:160px;height:160px;font-size:54px}
+    .hero h1{font-size:38px}
+    .grid3{grid-template-columns:1fr}
+    .strip .wrap{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(2){border-right:none}
+    .item{grid-template-columns:1fr;gap:6px}
+    .nav li:not(.tab){display:none}
+  }
+  .nav a.on{color:var(--gold)}
+  .toc{padding-left:22px}
+  .toc li{padding:4px 0}
+  article.pub{padding:30px 0;scroll-margin-top:84px}
+  article.pub h3{font-family:var(--head);font-weight:700;font-size:21px;color:var(--navy);line-height:1.35}
+  article.pub .abs{margin-top:12px}
+  article.pub .abs p+p{margin-top:12px}
+  article.pub .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--gold-d)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mehdi Mashayekhi, PhD</a>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li class="tab"><a class="on" href="research.html">Research</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="k">Research</div>
+      <h2>Publications and abstracts</h2>
+      <div class="bar"></div>
+    </div>
+    <ol class="toc">
+      <li><a href="#arch">Automated, rapid, and convergent hyperparameter optimizer (ARCH) for neural network classifiers</a> &nbsp;·&nbsp; <a href="https://doi.org/10.1080/08982112.2024.2374888" target="_blank" rel="noopener">Taylor &amp; Francis</a></li>
+      <li><a href="#electricity-competitiveness">Competitiveness assessment of Iran's restructured electricity market</a> &nbsp;·&nbsp; <a href="https://doi.org/10.1016/j.eneco.2015.02.019" target="_blank" rel="noopener">Elsevier</a></li>
+      <li><a href="#telecom-demand">Estimating Demand Function of the Fixed Line Telecommunication in Iran</a> &nbsp;·&nbsp; <a href="https://doi.org/10.5958/2249-7315.2015.00044.1" target="_blank" rel="noopener">publisher</a></li>
+      <li><a href="#market-power">Market Power Assessment of Iran's Wholesale Electricity Market</a> &nbsp;·&nbsp; <a href="https://indianjournals.com/article/ajrm-3-6-013" target="_blank" rel="noopener">IndianJournals</a></li>
+      <li><a href="#financial-literacy">Work in Progress: Do Engineering Students Gain Financial Literacy Skills by Taking an Engineering Economy Course?</a> &nbsp;·&nbsp; <a href="https://doi.org/10.18260/1-2--31284" target="_blank" rel="noopener">ASEE</a></li>
+      <li><a href="#welfare-loss">Modeling Welfare Loss in Iranian Electricity Market</a></li>
+      <li><a href="#dissertation">Convergent and Efficient Methods to Optimize Deep Learning</a> &nbsp;·&nbsp; <a href="http://rave.ohiolink.edu/etdc/view?acc_num=osu1658500178300511" target="_blank" rel="noopener">OhioLINK</a></li>
+      <li><a href="#simulation-optimization">Hyperparameter Optimization for Deep Learning Neural Networks Using Simulation Optimization</a> &nbsp;·&nbsp; <a href="https://doi.org/10.2139/ssrn.4263602" target="_blank" rel="noopener">SSRN</a></li>
+      <li><a href="#simopt-hpo">simopt-hpo: simulation-optimization hyperparameter search for noisy objectives</a> &nbsp;·&nbsp; <a href="https://doi.org/10.5281/zenodo.24908333" target="_blank" rel="noopener">Zenodo</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h4 class="sub">Journal articles</h4>
+    <article class="pub" id="arch">
+      <h3>Automated, rapid, and convergent hyperparameter optimizer (ARCH) for neural network classifiers</h3>
+      <div class="m">M. Mashayekhi and T. T. Allen. <em>Quality Engineering</em> 37(2), 231–246, 2025 (online 2024).</div>
+      <div class="abs">
+        <p>There are many “hyperparameters” that dictate the performance of Artificial Neural Network (ANN) models in tasks such as classification and object detection. This study proposes an Automated, Rapid, Convergent Hyperparameter Optimizer (ARCH) implementing Design of Experiments (DOE). Before building ARCH, there are two controversial issues in using DOE for Hyperparameter Optimization (HO) problems: design choice and model selection. To tackle these issues, a “meta-experiment” with three meta-factors is devised to analyze the effects of four types of experimental designs, two types of model selections (linear regression and picking the best samples), and 11 classification datasets. The datasets are included to generalize the findings. The meta-experiment’s results support the practical value of using smaller experimental designs to achieve high classification accuracies comparable to larger designs in less time. The findings also show that the HO problem is nonlinear; therefore, picking the best run from the experiments is more effective than optimizing a linear regression model. Additionally, the meta-experiment showed that including the dataset as a random effect is significant in HO problems. Furthermore, to benchmark ARCH's performance, it is compared to Bayesian optimization and genetic algorithms on CIFAR-10. The comparison demonstrates that ARCH has an advantage when resources are limited.</p>
+      </div>
+      <a class="go" href="https://doi.org/10.1080/08982112.2024.2374888" target="_blank" rel="noopener">View at Taylor &amp; Francis &rarr;</a>
+    </article>
+    <article class="pub" id="electricity-competitiveness">
+      <h3>Competitiveness assessment of Iran's restructured electricity market</h3>
+      <div class="m">A. Nazemi and M. Mashayekhi. <em>Energy Economics</em> 49, 308–316, 2015.</div>
+      <div class="abs">
+        <p>Iran's electricity market was restructured mostly to enhance its production efficiency. Nonetheless, the experience of liberalized electricity markets indicates that market establishment would be insufficient to produce competitive results. To determine whether the restructured market is moving toward competition, this paper assesses production efficiency in Iran's electricity market during high demand periods in 2006 as the first year of the restructured market's performance, and in 2012 as the last year with available data. We compared counterfactual benchmark outcomes to the actual dispatches to determine the production efficiency. Moreover, Iran's power market is a discriminatory, day-ahead auction; therefore, we considered the market design in the competitive benchmark. We found that the production was inefficient in both 2006 and 2012. More importantly, the production in the market is becoming increasingly inefficient over time due to exercising market power and distortion of the market's production by strategic firms. Not only were strategic firms distorting the market's production, but they were also learning to exercise more non-competitive behavior because these firms distorted the production in 2012 eight times more than they did in 2006.</p>
+      </div>
+      <a class="go" href="https://doi.org/10.1016/j.eneco.2015.02.019" target="_blank" rel="noopener">View at Elsevier &rarr;</a>
+    </article>
+    <article class="pub" id="telecom-demand">
+      <h3>Estimating Demand Function of the Fixed Line Telecommunication in Iran</h3>
+      <div class="m">S. F. Chavoshi and M. Mashayekhi. <em>Asian Journal of Research in Social Sciences and Humanities</em> 5(2), 275–281, 2015.</div>
+      <div class="abs">
+        <p>In the communication age, every country's success depends on telecommunication. In the last years, there has been great changes in telecommunication of Iran, and there has been momentum too. In this paper, demand function of fixed line calls in 30 provinces of Iran in 2012 has been estimated using undated data. In Iran, fixed line calls happen inside cities, inside provinces and between cities. According to Economy Council of Iran, rate of fixed line calls per pulse was fixed from 2004 to 2012. Estimation of demand function of calls between landlines inside a city is meaningless. Nonetheless, in calls between landlines between cities, inside a province and between two provinces, in addition pulse rate, the distance between provinces is essential in estimating expenses. In other words, call rate changes from city to city. In this paper, the effective cost of calls in different cities is calculated, and landline network's demand function is calculated.</p>
+      </div>
+      <a class="go" href="https://doi.org/10.5958/2249-7315.2015.00044.1" target="_blank" rel="noopener">View the article &rarr;</a>
+    </article>
+    <article class="pub" id="market-power">
+      <h3>Market Power Assessment of Iran's Wholesale Electricity Market</h3>
+      <div class="m">A. Nazemi, V. Shaghaghi, and M. Mashayekhi. <em>Asian Journal of Research in Marketing</em> 3(6), 172–177, 2014.</div>
+      <div class="abs">
+        <p>A competitive market is the ideal version of every market. Hence, Iran's electricity market was restructured in order to move towards a competitive market. Therefore, in this paper we have addressed market power problem in the market since exertion of market power is a hurdle that should be overcome for achieving competition in the market. To do so, we have used the most common structural indices, market share, HHI and RSI, thereby evaluating potential for market power exertion in the market in peak hours of 2006 and 2012. Having used the structural indices, we have found that the market has given more incentives to some firms to have non-competitive behavior during the first seven years of its performance. However, speeding up the process of privatization could improve competition in the market.</p>
+      </div>
+      <a class="go" href="https://indianjournals.com/article/ajrm-3-6-013" target="_blank" rel="noopener">View at IndianJournals &rarr;</a>
+    </article>
+    <h4 class="sub">Conference papers</h4>
+    <article class="pub" id="financial-literacy">
+      <h3>Work in Progress: Do Engineering Students Gain Financial Literacy Skills by Taking an Engineering Economy Course?</h3>
+      <div class="m">A. T. Ulstad, M. Mashayekhi, and H. Meckstroth. ASEE Annual Conference &amp; Exposition, 2018.</div>
+      <div class="abs">
+        <p>Annamaria Lusardi has spent decades studying the financial literacy of different populations across the globe through research at George Washington University’s Global Financial Literacy Excellence Center. Thousands of people in various countries have answered her 3-question basic survey to gauge their understanding of financial principles. Further, FINRA, the non-profit regulatory body that facilities the enforcement of financial management practices, has expanded Lusardi’s 3-question survey to a 6-question survey that evaluates individuals’ knowledge of finance and investing concepts. Engineering Economy is taught in most every university across the country because it is a core subject related to the ABET Criteria and FE exam. At a large Midwest university, the class is taught in a ½ semester session for 2 credit hours with a student population of 400+. Many examples used in class and homework problems relate to personal finance because it is a way of helping students understand and internalize concepts such as time value of money. Some of the examples used include personal investment methods, as simple as the interest rate your bank pays, to determine savings required for retirement, and using Excel to calculate your payment on a loan. The questions being researched through this project are: 1) How financially astute are students taking Engineering Economy at this institution as compared to other populations that have been widely studied? 2) Does taking the Engineering Economy course improve their financial literacy? 3) How well prepared do engineering students think they are to face their financial futures? Purpose (Hypothesis) The main purpose of this research is to determine if engineering students improve their financial literacy after taking this 7-week Engineering Economy course, which only focuses on financial literacy from a cursory standpoint. Design/Method FINRA (Financial Industry Regulatory Authority) and George Washington’s Global Financial Literacy Excellence Center have been surveying various populations on their financial literacy for over a decade and publishing results that are well documented and easily accessible. The basis of this research is the 6-question FINRA survey which includes the 3-question base financial literacy survey (GFLEC) used all over the globe. By using an existing instrument, it is possible to compare the students in this population to those of other populations. Further, by doing pre-term and post-course surveys, it is possible to evaluate the effect of the Engineering Economy course on the students’ knowledge. Results At this time, the Engineering Economy course and post-course survey have not been completed. The pre-course survey has been administered, but the results have not been evaluated. Conclusion This course and survey have not been completed at this time.</p>
+      </div>
+      <a class="go" href="https://doi.org/10.18260/1-2--31284" target="_blank" rel="noopener">View at ASEE &rarr;</a>
+    </article>
+    <article class="pub" id="welfare-loss">
+      <h3>Modeling Welfare Loss in Iranian Electricity Market</h3>
+      <div class="m">A. Nazemi and M. Mashayekhi. Proceedings of the 37th IAEE International Conference, 2014.</div>
+    </article>
+    <h4 class="sub">Dissertation, preprint, and software</h4>
+    <article class="pub" id="dissertation">
+      <h3>Convergent and Efficient Methods to Optimize Deep Learning</h3>
+      <div class="m">M. Mashayekhi. PhD dissertation, The Ohio State University, 2022.</div>
+      <div class="abs">
+        <p>Deep Learning Neural Networks (DLNNs) are flexible modeling methods, capable of generating prediction of both continuous and discrete outputs. These methods continue to make large contributions to people’s lives. Machine Learning (ML) algorithms are efficient in handling everyday problems, especially big-data ones. DLNNs have a variety of applications, such as recovering disrupted audio files, self-driving cars, YouTube tumblers, and the list goes on. Nonetheless, the performance of DLNNs and ML algorithms, in general, depends upon a collection of choices made by their users. These decisions can be described using factors called “hyperparameters” or “generalized hyperparameters” and further categorized into three groups. We say “generalized” because some of the groups might not conventionally be optimized over. One group defines the structure of a DLNN, for instance, the number of layers, activation functions, and the layer type. The second group relates to the parameters governing the optimization algorithms to derive the weights which minimize the loss function. Some might argue that optimizing over these hyperparameters endangers convergence on training sets for the weight optimization. Yet, here we consider these hyperparameters to be fully adjustable because we argue that fostering test set (unseen data) prediction accuracy is more important than the surrogate goal of achieving convergence on training sets. The third group of hyperparameters relates to controlling data preparation including feature generation and the sampling of training sets.</p>
+        <p>The problem of optimally designing these generalized hyperparameter settings has received relatively little attention. In addition, DLNNs have large numbers of hyperparameters due to their structure. Here, we focus on optimization examples involving eight generalized hyperparameters. The large number of options makes the associate decision problem for DLNN design difficult. The common approaches for this problem include so-called grid searches which are “full factorials” in the experimental design literature and so-called “Tree Parzan Estimator (TPE)” which is often one choice from a family of black box optimization methods. In general, the problem of how to even formulate the generalized hyperparameter problem that includes a desire to predict well on validation and test sets has been minimally studied. Here, we propose two formulations relating to fostering the most accurate empirical models possible.</p>
+        <p>To effectively solve these formulations and foster accurate deep learning models, we explore two types of approaches. First, for problems with big data where testing is computationally expensive, single shot Design of Experiment (DOE) approaches are explored systematically to support the generation of alternatives to grid search, which is equivalent to full factorial experimentation. A so-called “meta-experiment” is designed to study how choices about random sampling, the effects of different types of data, and different validation strategies impact the performance of DLNNs on twelve standard datasets from the literature. Findings from this study include the promising merits of resolution V fractional factorials and the general benefits of combining sampling and k-fold validation. Both random effects and fixed effects models for the meta-experiment are considered to explore the generality and practical implications of the findings.</p>
+        <p>Second, in problems for which large numbers of trained DLNNs are possible (e.g., over 30), hyperparameter optimization is explored formally as a simulation-optimization problem. Because simulation optimization can be viewed as sequential design and analysis of experiments, this effort represents an extension of the study of “single shot” DOE. Then, an extension of a well-known algorithm is proposed called Randomized Balanced Explorative and Exploitative Search with Choice (R-BEESE-C) sets. The intent is to capitalize on the fact that there are patterns in the solutions of past problems that give human intuition the ability to pick relevant “choice” sets for prioritization. Then, R-BEESE-C is compared to three other competitors including the popular TPE methods from Hyperopt on 12 test classification problems with three replicates, and the results are discussed. On seven of the test problems, R-BEESE-C derives the highest average accuracy compared to all alternatives. Also, we prove that, with sufficiently high numbers of evaluations, R-BEESE-C converges almost surely to the global optimal generalized hyperparameter solution for all datasets with a few qualifications. Because of our computational results and the convergence, we believe that our recommended approaches including resolution V fractional factorials and R-BEESE-C offer the most relevant approaches for deep learning hyperparameter optimization presently available.</p>
+        <p>Finally, an application of DLNNs in social media is explored. R-BEESE-C is tested for optimizing hyperparameters of the Deep Learning (DL) in Bidirectional Encoder Representations from Transformers (BERT) to detect fake news regarding COVID19. The study is based on 4,505 news articles in addition to posts in social media platforms, such as Facebook. The results illustrate how the proposed optimal strategies from the meta-experiment (k-fold validation) and the hyperparameter optimization method (R-BEESE-C) can foster improved classification accuracy and automatic protections from misinformation.</p>
+      </div>
+      <a class="go" href="http://rave.ohiolink.edu/etdc/view?acc_num=osu1658500178300511" target="_blank" rel="noopener">View at OhioLINK &rarr;</a>
+    </article>
+    <article class="pub" id="simulation-optimization">
+      <h3>Hyperparameter Optimization for Deep Learning Neural Networks Using Simulation Optimization</h3>
+      <div class="m">M. Mashayekhi and T. T. Allen. SSRN preprint, 2022.</div>
+      <a class="go" href="https://doi.org/10.2139/ssrn.4263602" target="_blank" rel="noopener">View at SSRN &rarr;</a>
+    </article>
+    <article class="pub" id="simopt-hpo">
+      <h3>simopt-hpo: simulation-optimization hyperparameter search for noisy objectives</h3>
+      <div class="m">M. Mashayekhi. Software, Zenodo, 2026.</div>
+      <a class="go" href="https://doi.org/10.5281/zenodo.24908333" target="_blank" rel="noopener">View at Zenodo &rarr;</a>
+    </article>
+    <p style="margin-top:30px" class="muted">Citation counts on <a href="https://scholar.google.com/citations?hl=en&amp;user=SyNtoiwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">&copy; 2026 Mehdi Mashayekhi. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
